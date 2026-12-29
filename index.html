@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EditDesk</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root { --bs-body-bg: #1b2033; --bs-body-color: #eef0f8; --bs-body-font-family: 'Bricolage Grotesque', sans-serif; --amber: #ffb627; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); font-weight: 700; }
+section { padding: 56px 0; }
+.btn-cut { background: var(--amber); color: #1b2033; font-weight: 700; }
+.btn-cut:hover, .btn-cut:focus-visible { background: #ffd07a; color: #1b2033; }
+.timeline { position: relative; display: flex; gap: 4px; height: 44px; }
+.timeline i { flex: var(--w); background: var(--c); border-radius: 4px; transition: flex .4s; }
+.timeline i:hover { flex: 9; }
+.timeline::after { content: ''; position: absolute; inset: -8px auto -8px 0; width: 3px; background: #fff; animation: play 6s linear infinite; }
+@keyframes play { to { left: 100%; } }
+.compare { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; --pos: 50%; }
+.frame { position: absolute; inset: 0; display: grid; place-content: center; font-size: clamp(1.2rem, 5vw, 2.4rem); background: linear-gradient(160deg, #ff8a5b, #7b2d8e 55%, #123c5a); }
+.raw { filter: grayscale(1) contrast(.7); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.service { border-left: 6px solid var(--c); background: #262d47; padding: 20px; height: 100%; transition: transform .25s; }
+.service:hover { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-dark sticky-top" style="background:#1b2033">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#top">EditDesk</a>
+    <div class="d-flex gap-3"><a class="link-light" href="#work">Before and after</a><a class="link-light" href="#services">Services</a></div>
+  </div>
+</nav>
+<main class="container" id="top">
+  <section>
+    <h1>Send your footage.<br>Get a finished cut.</h1>
+    <p class="lead my-4">Reels, commercials, wedding films and college events.</p>
+    <a class="btn btn-cut btn-lg mb-5" href="#services">See services</a>
+    <div class="timeline" aria-hidden="true">
+      <i style="--w:3;--c:#ffb627"></i><i style="--w:5;--c:#4cc9b0"></i><i style="--w:2;--c:#ff6b6b"></i><i style="--w:4;--c:#8ea8ff"></i>
+    </div>
+  </section>
+  <section id="work">
+    <h2 class="mb-4">Drag to compare raw and graded</h2>
+    <div class="compare" id="compare">
+      <div class="frame">Graded</div>
+      <div class="frame raw">Raw</div>
+    </div>
+    <input type="range" class="form-range mt-3" id="slider" value="50" aria-label="Compare raw and graded">
+  </section>
+  <section id="services">
+    <h2 class="mb-4">Services</h2>
+    <div class="row g-3">
+      <div class="col-12 col-md-6"><div class="service" style="--c:#ffb627"><h3>Reel / Short</h3><p class="mb-0">From ₹500, 2 days</p></div></div>
+      <div class="col-12 col-md-6"><div class="service" style="--c:#4cc9b0"><h3>Commercial edit</h3><p class="mb-0">From ₹2500, 5 days</p></div></div>
+      <div class="col-12 col-md-6"><div class="service" style="--c:#ff6b6b"><h3>Wedding film</h3><p class="mb-0">From ₹6000, 14 days</p></div></div>
+      <div class="col-12 col-md-6"><div class="service" style="--c:#8ea8ff"><h3>College event edit</h3><p class="mb-0">From ₹1500, 4 days</p></div></div>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById('slider').addEventListener('input', e => {
+  document.getElementById('compare').style.setProperty('--pos', e.target.value + '%');
+});
+</script>
+</body>
+</html>
